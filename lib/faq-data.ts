@@ -73,69 +73,37 @@ export function generateRouteFaqs(
   distance?: number,
   duration?: string,
 ): FAQ[] {
-  const distanceInfo = distance ? ` (approx ${distance} km)` : "";
-  const durationInfo = duration ? ` in around ${duration}` : "";
+  const distanceAnswer = distance
+    ? `The route is listed as approximately ${distance} km. Actual distance can vary with the pickup point and chosen route.`
+    : `The total distance depends on the exact pickup point and route selected.`;
+  const durationAnswer = duration
+    ? `The listed journey time is around ${duration}; traffic, stops and road conditions can change the actual travel time.`
+    : `Travel time depends on traffic, stops and road conditions.`;
 
   return [
     {
-      question: `What is cheapest tempo traveller fare in ${origin} to ${destination}?`,
-      answer: `We offer some of the cheapest tempo traveller fares from ${origin} to ${destination}${distanceInfo} with clean vehicles, experienced drivers, and transparent pricing.`,
+      question: `What is the distance from ${origin} to ${destination}?`,
+      answer: distanceAnswer,
     },
     {
-      question: `How to get lowest tempo traveller cost in ${origin} to ${destination}?`,
-      answer: `To get the lowest tempo traveller cost from ${origin} to ${destination}, book early, travel on weekdays, and choose the right seating capacity for your group.`,
+      question: `How long does it take to travel from ${origin} to ${destination}?`,
+      answer: durationAnswer,
     },
     {
-      question: `Which is budget tempo traveller in ${origin} to ${destination}?`,
-      answer: `Budget tempo travellers from ${origin} to ${destination} are usually standard AC models with comfortable seating and economical pricing.`,
+      question: `How is the Tempo Traveller fare for ${origin} to ${destination} calculated?`,
+      answer: `The quotation depends on the vehicle seating capacity, itinerary, trip duration and applicable distance. Confirm whether driver allowance, tolls, parking, permits and other charges are included before booking.`,
     },
     {
-      question: `Do you provide cheap tempo traveller with driver in ${origin} to ${destination}?`,
-      answer: `Yes, we provide affordable tempo traveller booking from ${origin} to ${destination}${distanceInfo}${durationInfo} with professional driver service included.`,
+      question: `Can I request a one-way or round-trip Tempo Traveller from ${origin} to ${destination}?`,
+      answer: `Share your travel dates, pickup and drop-off points, and whether you need a return journey. The team can confirm availability and provide a quotation for your itinerary.`,
     },
     {
-      question: `What is minimum cheapest package for ${origin} to ${destination}?`,
-      answer: `Minimum cheapest package from ${origin} to ${destination} depends on trip distance, days, and vehicle type. Contact us for current offers.`,
+      question: `Which Tempo Traveller size should I choose for ${origin} to ${destination}?`,
+      answer: `Choose a vehicle based on your passenger count and luggage. Ask the booking team to confirm the available seating capacity and luggage space for your travel date.`,
     },
     {
-      question: `Can I book cheap tempo traveller online in ${origin} to ${destination}?`,
-      answer: `Yes, you can book cheap tempo traveller online from ${origin} to ${destination} through our website or WhatsApp booking support.`,
-    },
-    {
-      question: `Is cheap tempo traveller safe in ${origin} to ${destination}?`,
-      answer: `Yes, our budget tempo traveller services from ${origin} to ${destination} are safe, sanitized, and driven by experienced chauffeurs.`,
-    },
-    {
-      question: `Do cheapest fares include driver in ${origin} to ${destination}?`,
-      answer: `Yes, most cheapest tempo traveller fare packages from ${origin} to ${destination} include driver service. Additional charges may apply for tolls or extra days.`,
-    },
-    {
-      question: `Are there any discounts on tempo traveller from ${origin} to ${destination}?`,
-      answer: `Yes, we offer seasonal discounts and group booking offers for tempo traveller from ${origin} to ${destination}. Contact us to get the best deal available.`,
-    },
-    {
-      question: `What is best time to book cheap tempo traveller from ${origin} to ${destination}?`,
-      answer: `The best time to book a cheap tempo traveller from ${origin} to ${destination} is during weekdays or off-season when demand is lower and prices are more affordable.`,
-    },
-    {
-      question: `Can I get special price for group booking from ${origin} to ${destination}?`,
-      answer: `Yes, we provide special discounted pricing for group bookings from ${origin} to ${destination}, especially for family trips, tours, and events.`,
-    },
-    {
-      question: `Do you provide round trip discount from ${origin} to ${destination}?`,
-      answer: `Yes, round trip bookings from ${origin} to ${destination}${distanceInfo} often come with better pricing compared to one-way bookings.`,
-    },
-    {
-      question: `Is advance booking cheaper for ${origin} to ${destination}?`,
-      answer: `Yes, advance booking for tempo traveller from ${origin} to ${destination} helps you get better vehicle availability and lower pricing.`,
-    },
-    {
-      question: `Do you provide fixed rate packages from ${origin} to ${destination}?`,
-      answer: `Yes, we offer fixed rate packages for tempo traveller from ${origin} to ${destination}${distanceInfo}${durationInfo}, which include clear pricing without hidden costs.`,
-    },
-    {
-      question: `Can I negotiate tempo traveller fare from ${origin} to ${destination}?`,
-      answer: `We already provide competitive pricing, but you can contact us directly to check for ongoing offers or customized pricing for your trip.`,
+      question: `What information is needed for a ${origin} to ${destination} quote?`,
+      answer: `Provide your pickup point, destination, travel date, passenger count, preferred vehicle size, trip duration and any planned stops. These details help the team check availability and prepare a route-specific quotation.`,
     },
   ];
 }

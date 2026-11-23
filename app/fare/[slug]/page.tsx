@@ -18,7 +18,7 @@ import {
 import {
   BreadcrumbList,
   LocalBusiness,
-  Offer,
+  RouteServiceSchema,
   FAQPage,
 } from "../../components/schemas";
 import {
@@ -139,8 +139,7 @@ export default async function FarePage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
-            Offer(
-              fare,
+            RouteServiceSchema(
               `${route.origin} to ${route.destination}`,
               `fare/${route.slug}`,
             ),
@@ -183,8 +182,7 @@ export default async function FarePage({
               {" "}
               {route.origin} to {route.destination} Tempo Traveller Fare <br />{" "}
               <span className="text-primary italic">
-                {" "}
-                Round Trip Fixed Price ₹{fare}{" "}
+                Estimated Round-Trip Fare ₹{fare}
               </span>{" "}
             </h1>{" "}
             <div className="flex flex-wrap justify-center gap-6 pt-4">
@@ -276,16 +274,11 @@ export default async function FarePage({
             </h2>
 
             <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">
-              Get transparent and affordable tempo traveller pricing for{" "}
-              {route.origin} to {route.destination} with no hidden charges. Our
-              fares are based on distance, trip duration, vehicle type, and
-              seating capacity, ensuring you receive the best value for your
-              journey. Choose from 9 seater, 12 seater, 15 seater, 16 seater, 20
-              seater and 26 seater for family trips, corporate tours, weddings,
-              and group travel. Every booking includes a professional driver and
-              well-maintained vehicle for a safe ride. Compare all available
-              fare options and book your {route.origin} to {route.destination}{" "}
-              tempo traveller at the best price today.
+              Compare an estimated Tempo Traveller fare for {route.origin} to{" "}
+              {route.destination}. The final quote depends on the selected
+              vehicle, itinerary, travel dates and booking terms. Tolls,
+              parking, state taxes, night charges or driver allowance may be
+              additional; confirm all inclusions before booking.
             </p>
 
             {/* Origin City Fare Internal Link */}
@@ -322,18 +315,21 @@ export default async function FarePage({
           {/* Fare Inclusion Full Width */}
           <div className="bg-slate-50 p-4 sm:p-6 md:p-8 rounded-2xl md:rounded-3xl border border-border">
             <h4 className="font-bold text-secondary text-lg sm:text-xl md:text-2xl mb-5 md:mb-6 text-center md:text-left">
-              Fare Inclusions
+              Fare Items to Confirm
             </h4>
 
             <FareInclusions />
 
             <div className="mt-6 md:mt-8 pt-5 md:pt-6 border-t border-border text-center md:text-left">
               <p className="text-[10px] sm:text-xs font-black text-primary uppercase tracking-widest mb-2">
-                Fixed Price Guarantee
+                Fare estimate
               </p>
 
               <p className="text-[11px] sm:text-xs md:text-sm text-muted-foreground leading-relaxed">
-                The price shown for the vehicle is final.
+                The amount shown is an estimate based on the selected
+                vehicle&apos;s rate and listed route distance. Tolls, parking,
+                state taxes and other itinerary-dependent charges may be
+                additional. Request and confirm a written total before booking.
               </p>
             </div>
           </div>
@@ -354,13 +350,13 @@ export default async function FarePage({
 
           <div className="grid md:grid-cols-4 gap-6">
             {[
-              "Lowest Fare",
+              "Fare estimate for trip planning",
               "Verified Drivers",
               "24×7 Support",
               "GPS Enabled",
               "Sanitized Vehicle",
-              "No Hidden Charges",
-              "Instant Booking",
+              "Confirm charges before booking",
+              "Booking subject to availability",
               "Free Trip Assistance",
             ].map((item) => (
               <div

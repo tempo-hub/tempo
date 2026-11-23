@@ -60,24 +60,12 @@ const ServiceTemplate = ({ route }: ServiceTemplateProps) => {
   // Structured data for SEO
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "Product",
+    "@type": "Service",
     name: `${route.origin} to ${route.destination} Tempo Traveller Service`,
-    description: `Book affordable Tempo Traveller from ${route.origin} to ${route.destination} with per km fare starting at ₹18/km. Professional drivers, clean vehicles, 24/7 support.`,
+    description: `View an indicative per-kilometre Tempo Traveller fare for ${route.origin} to ${route.destination}. Request a final quote based on your itinerary and confirm all inclusions before booking.`,
     brand: {
       "@type": "Brand",
       name: "Tempo Traveller Rental",
-    },
-    offers: {
-      "@type": "Offer",
-      price: "18",
-      priceCurrency: "INR",
-      priceValidUntil: "2024-12-31",
-      availability: "https://schema.org/InStock",
-    },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "5000",
     },
   };
 
@@ -237,11 +225,11 @@ const ServiceTemplate = ({ route }: ServiceTemplateProps) => {
                 <span className="text-white font-bold">
                   {route.destination}
                 </span>{" "}
-                with transparent pricing starting at just{" "}
-                <span className="text-primary font-bold">₹18/km</span>.
-                Experience comfortable seating, verified drivers, and luxury
-                travel options perfect for family trips, weddings, corporate
-                tours, and group travel.
+                with rates starting from{" "}
+                <span className="text-primary font-bold">₹18/km</span>. The
+                final fare depends on your itinerary and vehicle. Confirm
+                applicable tolls, parking, taxes and driver allowance in your
+                quote before booking.
               </p>
 
               {/* Metrics Grid */}
@@ -317,15 +305,15 @@ const ServiceTemplate = ({ route }: ServiceTemplateProps) => {
               {/* Trust Indicators */}
               <div className="mt-6 flex flex-wrap justify-center gap-4 text-sm text-slate-400 font-medium">
                 <span className="flex items-center gap-1">
-                  ✓ No hidden charges
+                  ✓ Confirm final fare and inclusions
                 </span>
                 <span className="flex items-center gap-1">
-                  ✓ Transparent pricing
+                  ✓ Per-kilometre fare information
                 </span>
                 <span className="flex items-center gap-1">
                   ✓ Clean vehicles
                 </span>
-                <span className="flex items-center gap-1">✓ 24/7 support</span>
+                <span className="flex items-center gap-1">                ✓ Request availability and booking details</span>
               </div>
             </div>
           </div>
@@ -590,9 +578,10 @@ const ServiceTemplate = ({ route }: ServiceTemplateProps) => {
                   Whether you&apos;re traveling for a family vacation, corporate
                   event, wedding guest transportation, or a pilgrimage tour, our
                   fleet of well-maintained tempo travellers provides the ideal
-                  balance of comfort and affordability. With prices starting at
-                  just <strong>₹18 per kilometer</strong>, we offer transparent
-                  pricing with no hidden charges.
+                  balance of comfort and affordability. Rates start at{" "}
+                  <strong>₹18 per kilometre</strong>; your final quote depends
+                  on the selected vehicle, itinerary and applicable additional
+                  charges.
                 </p>
 
                 <h3 className="text-xl font-bold text-gray-900 mt-8 mb-4">
@@ -673,7 +662,7 @@ const ServiceTemplate = ({ route }: ServiceTemplateProps) => {
             <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full mb-6">
               <Heart className="h-4 w-4 text-white" />
               <span className="text-white text-sm font-semibold">
-                Limited Time Offer
+              Route Booking Enquiry
               </span>
             </div>
 
@@ -682,8 +671,8 @@ const ServiceTemplate = ({ route }: ServiceTemplateProps) => {
             </h2>
 
             <p className="text-white/90 text-lg mb-8 max-w-2xl mx-auto">
-              Get instant confirmation, best price guarantee, and 24/7 support.
-              Don&apos;t wait - secure your vehicle now!
+              Share your dates, pickup point and itinerary to check vehicle
+              availability and receive a fare quotation.
             </p>
 
             <div className="flex flex-wrap justify-center gap-4">
@@ -705,8 +694,8 @@ const ServiceTemplate = ({ route }: ServiceTemplateProps) => {
             </div>
 
             <p className="mt-6 text-white/80 text-sm">
-              ✓ Free cancellation up to 24 hours before trip • ✓ No booking fees
-              • ✓ Best price guarantee
+              Confirm cancellation terms, booking charges and fare inclusions
+              before confirming your booking.
             </p>
           </div>
         </section>

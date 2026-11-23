@@ -36,6 +36,7 @@ import {
   Info,
 } from "lucide-react";
 import CityTravelPolicies from "../shared/CityTravelPolicies";
+import type { CityGuide } from "@/lib/cityGuides";
 
 // ============================================================
 // TYPES
@@ -74,6 +75,8 @@ interface RouteItem {
   destination: string;
   distanceKm: number;
   durationHrs: string;
+  description: string;
+  highlights: string[];
 }
 
 // ============================================================
@@ -233,6 +236,7 @@ interface CityTemplateProps {
   routes?: RouteItem[];
   fleet?: FleetItem[];
   faqs?: Array<{ q: string; a: string }>;
+  guide?: CityGuide;
 }
 
 // ============================================================
@@ -553,23 +557,10 @@ function SightseeingItinerary({
   oneDaySpots = [],
   twoDaySpots = [],
 }: SightseeingItineraryProps) {
-  const oneDay = oneDaySpots.length
-    ? oneDaySpots
-    : [
-      `Morning: Pickup & ${cityName} local tour`,
-      "Main Temple / Landmark visit",
-      "Lunch break at popular local restaurant",
-      "Evening: Aarti / Sunset point",
-    ];
+  if (!oneDaySpots.length && !twoDaySpots.length) return null;
 
-  const twoDay = twoDaySpots.length
-    ? twoDaySpots
-    : [
-      `Day 1: Full-day ${cityName} city tour`,
-      "Day 2: Nearby attractions & sightseeing",
-      "Optional: Shopping & local food trail",
-      "Drop-off at preferred location",
-    ];
+  const oneDay = oneDaySpots;
+  const twoDay = twoDaySpots;
 
   return (
     <section style={{ padding: "5rem 1.25rem", background: "#FFFFFF" }}>
@@ -1099,8 +1090,10 @@ function TravelTips({ cityName, state = "" }: TravelTipsProps) {
 
 export default function CityTemplate({
   city,
+  routes = [],
   fleet = [],
   faqs = [],
+  guide,
 }: CityTemplateProps) {
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
 
@@ -1197,134 +1190,8 @@ export default function CityTemplate({
     }).format(amount);
   };
 
-  // Get popular places based on city
-  const getPlaces = (cityName: string): string[] => {
-    const places: Record<string, string[]> = {
-      Ayodhya: [
-        "Ram Mandir",
-        "Hanuman Garhi",
-        "Kanak Bhawan",
-        "Saryu Ghat",
-        "Ram Ki Paidi",
-        "Dashrath Bhawan",
-      ],
-      Delhi: [
-        "India Gate",
-        "Red Fort",
-        "Qutub Minar",
-        "Lotus Temple",
-        "Akshardham Temple",
-        "Humayun's Tomb",
-      ],
-      Jaipur: [
-        "Amber Fort",
-        "Hawa Mahal",
-        "City Palace",
-        "Jal Mahal",
-        "Nahargarh Fort",
-        "Jantar Mantar",
-      ],
-      Ahmedabad: [
-        "Sabarmati Ashram",
-        "Kankaria Lake",
-        "Adalaj Stepwell",
-        "Akshardham",
-        "Statue of Unity",
-        "Modhera Sun Temple",
-      ],
-      Varanasi: [
-        "Kashi Vishwanath Temple",
-        "Dashashwamedh Ghat",
-        "Assi Ghat",
-        "Sarnath",
-        "Manikarnika Ghat",
-        "Ramnagar Fort",
-      ],
-      Mumbai: [
-        "Gateway of India",
-        "Marine Drive",
-        "Elephanta Caves",
-        "Siddhivinayak Temple",
-        "Juhu Beach",
-        "Chhatrapati Shivaji Terminus",
-      ],
-    };
-    return (
-      places[cityName] || [
-        `Popular Places in ${cityName}`,
-        "Local Sightseeing",
-        "Nearby Tourist Attractions",
-        `Famous Temples in ${cityName}`,
-        `Tourist Attractions in ${cityName}`,
-        `Best Places to Visit in ${cityName}`,
-        `Family Tourist Places in ${cityName}`,
-        `Nearby Places to Visit from ${cityName}`,
-      ]
-    );
-  };
-
-  // Get popular routes based on city
-  const getCityRoutes = (cityName: string): string[] => {
-    const routeData: Record<string, string[]> = {
-      Ayodhya: [
-        "Ayodhya to Varanasi",
-        "Ayodhya to Prayagraj",
-        "Ayodhya to Lucknow",
-        "Ayodhya to Mathura",
-        "Ayodhya to Delhi",
-        "Ayodhya to Chitrakoot",
-      ],
-      Delhi: [
-        "Delhi to Agra",
-        "Delhi to Jaipur",
-        "Delhi to Haridwar",
-        "Delhi to Rishikesh",
-        "Delhi to Manali",
-        "Delhi to Shimla",
-      ],
-      Jaipur: [
-        "Jaipur to Delhi",
-        "Jaipur to Agra",
-        "Jaipur to Udaipur",
-        "Jaipur to Jodhpur",
-        "Jaipur to Pushkar",
-        "Jaipur to Ajmer",
-      ],
-      Ahmedabad: [
-        "Ahmedabad to Statue of Unity",
-        "Ahmedabad to Somnath",
-        "Ahmedabad to Dwarka",
-        "Ahmedabad to Udaipur",
-        "Ahmedabad to Mount Abu",
-        "Ahmedabad to Vadodara",
-      ],
-      Varanasi: [
-        "Varanasi to Ayodhya",
-        "Varanasi to Prayagraj",
-        "Varanasi to Lucknow",
-        "Varanasi to Bodh Gaya",
-        "Varanasi to Chitrakoot",
-        "Varanasi to Delhi",
-      ],
-      Mumbai: [
-        "Mumbai to Pune",
-        "Mumbai to Nashik",
-        "Mumbai to Shirdi",
-        "Mumbai to Goa",
-        "Mumbai to Lonavala",
-        "Mumbai to Mahabaleshwar",
-      ],
-    };
-    return (
-      routeData[cityName] || [
-        `${cityName} Local Sightseeing`,
-        `${cityName} to Nearby Destinations`,
-      ]
-    );
-  };
-
-  const places = getPlaces(city.name);
-  const cityRouteList = getCityRoutes(city.name);
+  const places = guide?.keyAttractions.items ?? [];
+  const displayedRoutes = routes.slice(0, 6);
 
   const defaultFaqs = [
     {
@@ -1505,6 +1372,19 @@ export default function CityTemplate({
                 sightseeing, pilgrimage tours, weddings, corporate travel and
                 outstation journeys.
               </p>
+              {guide && (
+                <p
+                  style={{
+                    maxWidth: "680px",
+                    fontSize: "1rem",
+                    lineHeight: 1.75,
+                    color: "rgba(255,255,255,0.82)",
+                    margin: "1rem 0 0",
+                  }}
+                >
+                  {guide.overview}
+                </p>
+              )}
 
               {/* Trust badges */}
               <div
@@ -2718,12 +2598,13 @@ export default function CityTemplate({
       {/* =====================================================
           POPULAR PLACES
       ===================================================== */}
+      {places.length > 0 && (
       <section style={{ padding: "5rem 1.25rem", background: "#F8FAFC" }}>
         <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
           <SectionHeading
             badge="Explore"
             title={`Popular Places Around ${city.name}`}
-            description="Plan comfortable group trips to popular attractions and nearby destinations."
+            description={guide?.keyAttractions.title ?? `Places to visit in ${city.name}.`}
           />
 
           <div
@@ -2779,79 +2660,7 @@ export default function CityTemplate({
           </div>
         </div>
       </section>
-
-      {/* =====================================================
-          POPULAR ROUTES
-      ===================================================== */}
-      <section style={{ padding: "5rem 1.25rem", background: "#FFFFFF" }}>
-        <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
-          <SectionHeading
-            badge="Popular Routes"
-            title={`Popular Tempo Traveller Routes from ${city.name}`}
-            description="Book a Tempo Traveller for comfortable intercity and outstation group travel."
-          />
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
-              gap: "1rem",
-              marginTop: "2.5rem",
-            }}
-            className="routes-grid"
-          >
-            {cityRouteList.map((route) => (
-              <div
-                key={route}
-                style={{
-                  padding: "1.25rem",
-                  borderRadius: "16px",
-                  border: `1px solid ${BORDER}`,
-                  background: "#FFFFFF",
-                  boxShadow: "0 5px 18px rgba(15,23,42,0.04)",
-                  transition: "all 0.3s ease",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = BRAND;
-                  e.currentTarget.style.boxShadow =
-                    "0 10px 30px rgba(254,106,1,0.08)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = BORDER;
-                  e.currentTarget.style.boxShadow =
-                    "0 5px 18px rgba(15,23,42,0.04)";
-                }}
-              >
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "0.6rem",
-                    marginBottom: "0.7rem",
-                  }}
-                >
-                  <Route size={18} color={BRAND} />
-                  <strong style={{ fontSize: "0.95rem" }}>{route}</strong>
-                </div>
-
-                <a
-                  href={`${whatsappUrl}%20Route:%20${encodeURIComponent(route)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    color: BRAND_DARK,
-                    fontSize: "0.8rem",
-                    fontWeight: 700,
-                    textDecoration: "none",
-                  }}
-                >
-                  Get route fare →
-                </a>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      )}
 
       {/* =====================================================
           PERFECT FOR EVERY JOURNEY

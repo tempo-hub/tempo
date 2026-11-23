@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CITY_HUBS, CITY_HUBS_WITH_LOCATIONS, VEHICLES } from "@/lib/data";
+import {
+  CITY_HUBS,
+  CITY_HUBS_WITH_LOCATIONS,
+  ROUTES,
+  VEHICLES,
+} from "@/lib/data";
+import { CITY_GUIDES } from "@/lib/cityGuides";
+import { isSecondaryFareSlug } from "@/lib/routeCanonical";
 import CityTemplate from "../components/templates/CityTemplate";
 import VehicleTemplate from "../components/templates/VehicleTemplate";
 
@@ -48,17 +55,15 @@ export async function generateMetadata({
   }
 
   return {
-    title: `Tempo Traveller fare in ${city.name} | From ₹25/km | Book Now`,
-
-    description:
-      `Tempo Traveller on rent in ${city.name}, 9 to 26 seater from ₹25/km, 250 km/day, driver allowance ₹500. Get instant quote on WhatsApp`,
+    title: `Tempo Traveller Hire in ${city.name} | Yatra Tempo Traveller`,
+    description: city.desc,
 
     alternates: {
       canonical: `/${city.slug}`,
     },
 
     openGraph: {
-      title: `Tempo Traveller fare in ${city.name} @25/km | Book Now`,
+      title: `Tempo Traveller Hire in ${city.name} | Yatra Tempo Traveller`,
       description: city.desc,
       url: `/${city.slug}`,
       siteName: "Yatra Tempo Traveller",
@@ -86,5 +91,27 @@ export default async function CityPage({
     notFound();
   }
 
-  return <CityTemplate city={city} />;
+  const cityRoutes = ROUTES.filter(
+    (route) =>
+      route.origin.trim().toLowerCase() === city.name.trim().toLowerCase() &&
+      !isSecondaryFareSlug(route.slug),
+  )
+    .slice(0, 7)
+    .map((route) => ({
+      routeSlug: route.slug,
+      origin: route.origin,
+      destination: route.destination,
+      distanceKm: route.distance,
+      durationHrs: route.duration,
+      description: route.description,
+      highlights: route.highlights,
+    }));
+
+  return (
+    <CityTemplate
+      city={city}
+      routes={cityRoutes}
+      guide={CITY_GUIDES[city.name]}
+    />
+  );
 }

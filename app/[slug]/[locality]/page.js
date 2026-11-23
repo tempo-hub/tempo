@@ -29,8 +29,23 @@ export async function generateMetadata({ params }) {
   }
 
   const canonical = `${baseUrl}/${data.city}/${data.slug}`;
-  const title = data.title;
-  const description = data.metaDescription;
+  const title =
+    data.title ||
+    `Tempo Traveller Hire in ${data.locality}, ${data.cityName} | Yatra Tempo Traveller`;
+  const description =
+    data.metaDescription ||
+    data.description ||
+    [
+      `Enquire about Tempo Traveller pickup in ${data.locality}, ${data.cityName}.`,
+      data.nearbyAreas?.length
+        ? `Nearby areas include ${data.nearbyAreas.slice(0, 3).join(", ")}.`
+        : "",
+      data.popularRoutes?.length
+        ? `Popular trips include ${data.popularRoutes.slice(0, 2).join(" and ")}.`
+        : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
 
   return {
     title,

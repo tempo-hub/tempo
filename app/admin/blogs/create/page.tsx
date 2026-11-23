@@ -20,10 +20,8 @@ export default function CreateBlog() {
   const [hashtags, setHashtags] = useState("");
   const [content, setContent] = useState("");
   const [category, setCategory] = useState("");
-
   const [image, setImage] = useState<File | null>(null);
   const [preview, setPreview] = useState("");
-
   const [loading, setLoading] = useState(false);
 
   /* Generate Slug */

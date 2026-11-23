@@ -21,7 +21,7 @@ function generateSitemap() {
     // Filter duplicates and remove redundant entries if any
     const uniqueSlugs = [...new Set(slugs)];
 
-    const staticRoutes = ["", "/fares", "/calculator", "/routes"];
+    const staticRoutes = ["", "/fares", "/calculator"];
 
     const urls = [
       ...staticRoutes.map((route) => `${baseUrl}${route}`),

@@ -249,7 +249,7 @@ export const VEHICLES: VehicleFare[] = [
 
 function addMediaToRoute(route: TaxiRoute) {
   route.media = {
-    description: `Travel from ${route.origin} to ${route.destination} with our premium tempo traveller service. ${route.distance}km journey in ${route.duration}. Perfect for group travel.`,
+    description: `${route.description} The listed journey is ${route.distance} km and takes approximately ${route.duration}. Actual distance and travel time can vary with pickup point, route and road conditions.`,
     mapEmbedUrl: `https://www.google.com/maps?q=${encodeURIComponent(route.origin + " to " + route.destination)}&output=embed`,
   };
 

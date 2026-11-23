@@ -21,13 +21,13 @@ export const FareCalculator = ({ route }: { route: TaxiRoute }) => {
           <div className="flex-1 space-y-8">
             <div className="text-center mb-8 space-y-4">
               <h2 className="text-3xl font-black text-secondary">
-                Calculate Your Fixed Fare
+                Estimate Your Route Fare
               </h2>
               <div className="flex justify-center">
                 <div className="inline-flex items-center gap-2 bg-green-50 px-3 py-1 rounded-full border border-green-100 shadow-sm">
                   <ShieldCheck className="h-4 w-4 text-green-600" />
                   <span className="text-[10px] font-black uppercase text-green-700 tracking-wider font-sans">
-                    100% Fixed Price Guarantee
+                    Indicative estimate
                   </span>
                 </div>
               </div>
@@ -38,8 +38,9 @@ export const FareCalculator = ({ route }: { route: TaxiRoute }) => {
                 Traveller Fare Calculator
               </h3>
               <p className="text-muted-foreground text-sm">
-                Select your tempo traveller size and trip type for an instant
-                fixed quote.
+                Select a vehicle to see an estimate based on the listed route
+                distance and per-kilometre rate. Confirm the final fare and
+                inclusions before booking.
               </p>
             </div>
 
@@ -93,7 +94,7 @@ export const FareCalculator = ({ route }: { route: TaxiRoute }) => {
 
             <div className="relative z-10">
               <p className="text-slate-400 text-sm font-medium mb-1 uppercase tracking-widest">
-                Fixed Fare
+                Estimated Fare
               </p>
               <motion.h4
                 key={fare}
@@ -147,7 +148,7 @@ export const FareCalculator = ({ route }: { route: TaxiRoute }) => {
               </Button>
 
               <p className="text-[10px] text-center mt-3 text-slate-400">
-                *Tolls & Parking extra at actuals
+                Estimate excludes tolls, parking and applicable state taxes.
               </p>
             </div>
           </div>

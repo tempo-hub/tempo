@@ -1,15 +1,7 @@
 "use client";
 
-import { TaxiRoute } from "@/lib/data";
-import {
-  Car,
-  Fuel,
-  Shield,
-  Clock,
-  Route as RouteIcon,
-  IndianRupee,
-  CheckCircle2,
-} from "lucide-react";
+import type { TaxiRoute } from "@/lib/data";
+import { CheckCircle2, Route as RouteIcon, IndianRupee } from "lucide-react";
 
 type Props = {
   route: TaxiRoute;
@@ -18,25 +10,17 @@ type Props = {
 };
 
 export function PricingSection({ route, fare, ratePerKm }: Props) {
-  const includedItems = route.pricingDetails?.includedFree || [
-    "Driver charges included",
-    "Fuel and toll taxes",
-    "24/7 customer support",
-    "Clean and sanitized cars",
-  ];
-
-  const actualDistance = route.distance;
-
   return (
     <section className="py-20 bg-gradient-to-br from-slate-50 to-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-12">
           <h2 className="text-4xl font-bold text-slate-900 mb-3">
-            Transparent Pricing
+            Route fare estimate
           </h2>
           <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-            No hidden charges, no surge pricing. What you see is what you pay.
+            Use this amount for comparison. Confirm the full itinerary,
+            inclusions and any additional costs in your final quote.
           </p>
         </div>
 
@@ -46,7 +30,7 @@ export function PricingSection({ route, fare, ratePerKm }: Props) {
             <div className="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4">
               <h3 className="text-white font-semibold flex items-center gap-2">
                 <IndianRupee className="w-5 h-5" />
-                Total Fare
+                Estimated Round-Trip Fare
               </h3>
             </div>
 
@@ -65,14 +49,14 @@ export function PricingSection({ route, fare, ratePerKm }: Props) {
                   </span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-slate-600">Total Distance</span>
+                  <span className="text-slate-600">Listed distance (one way)</span>
                   <span className="font-semibold text-slate-900">
-                    {actualDistance} km
+                    {route.distance} km
                   </span>
                 </div>
                 <div className="flex justify-between items-center pt-2 border-t border-slate-100">
                   <span className="font-semibold text-slate-900">
-                    Final Amount
+                    Estimate
                   </span>
                   <span className="text-xl font-bold text-blue-600">
                     ₹{fare.toLocaleString()}
@@ -98,14 +82,16 @@ export function PricingSection({ route, fare, ratePerKm }: Props) {
                 </div>
 
                 <div className="text-2xl font-bold text-blue-900">
-                  {route.distance} km × ₹{ratePerKm}/km
+                  {route.distance} km one way • ₹{ratePerKm}/km base rate
                 </div>
                 <div className="text-lg font-semibold text-blue-700 mt-2">
-                  = ₹{fare}
+                  Estimated amount: ₹{fare.toLocaleString("en-IN")}
                 </div>
                 <p className="text-xs text-blue-600 mt-2">
-                  {route.pricingDetails?.perKmRateDescription ||
-                    `Standard rate applies for ${route.distance} km journey`}
+                  The estimate applies the round-trip distance (minimum 250 km)
+                  at the selected rate, plus a ₹500 base adjustment. Tolls,
+                  parking, state taxes, driver allowance and other trip-specific
+                  charges may be additional.
                 </p>
               </div>
 
@@ -117,49 +103,21 @@ export function PricingSection({ route, fare, ratePerKm }: Props) {
           </div>
         </div>
 
-        {/* Included Items Section */}
         <div className="mt-12 bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden">
           <div className="px-6 py-4 bg-gradient-to-r from-emerald-600 to-emerald-700">
             <h3 className="text-white font-semibold flex items-center gap-2">
               <CheckCircle2 className="w-5 h-5" />
-              What&apos;s Included
+              Confirm Before Booking
             </h3>
           </div>
 
           <div className="p-6">
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {includedItems.map((item, idx) => (
-                <div key={idx} className="flex items-center gap-3 group">
-                  <div className="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center group-hover:bg-emerald-200 transition-colors">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                  </div>
-                  <span className="text-slate-700 font-medium">{item}</span>
-                </div>
-              ))}
-            </div>
+            <p className="text-slate-600">
+              Ask for a written breakdown showing the vehicle rate, total
+              kilometres, driver allowance, tolls, parking, applicable taxes
+              and any night or permit charges for your journey.
+            </p>
           </div>
-        </div>
-
-        {/* Additional Features */}
-        <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
-          {[
-            { icon: Car, label: "Clean & Sanitized", color: "blue" },
-            { icon: Fuel, label: "Fuel Included", color: "orange" },
-            { icon: Shield, label: "Safe & Secure", color: "green" },
-            { icon: Clock, label: "On-time Service", color: "purple" },
-          ].map((feature, idx) => (
-            <div
-              key={idx}
-              className="bg-white rounded-xl p-3 text-center border border-slate-100 shadow-sm"
-            >
-              <feature.icon
-                className={`w-5 h-5 text-${feature.color}-600 mx-auto mb-2`}
-              />
-              <p className="text-xs font-medium text-slate-600">
-                {feature.label}
-              </p>
-            </div>
-          ))}
         </div>
       </div>
     </section>

@@ -1,4 +1,4 @@
-interface CityGuide {
+export interface CityGuide {
   overview: string;
   detailedDescription: string;
   keyAttractions: {

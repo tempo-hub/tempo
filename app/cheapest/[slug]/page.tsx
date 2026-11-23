@@ -37,14 +37,14 @@ export async function generateMetadata({
   const fare = calculateFare(route.distance, VEHICLES[0].perKmRate);
 
   return {
-    title: `Cheapest Tempo Traveller ${route.origin} to ${route.destination} | ₹${fare}`,
-    description: `Book the cheapest tempo traveller from ${route.origin} to ${route.destination} at ₹${fare}. Fixed price, no hidden charges, 9 to 26 seater AC vehicles.`,
+    title: `Tempo Traveller Fare Estimate: ${route.origin} to ${route.destination} | ₹${fare}`,
+    description: `View an estimated Tempo Traveller fare of ₹${fare} for ${route.origin} to ${route.destination}. Final pricing depends on vehicle, itinerary and applicable extra charges.`,
     alternates: {
       canonical: `/cheapest/${route.slug}`,
     },
     openGraph: {
-      title: `Cheapest Tempo Traveller ${route.origin} to ${route.destination} | ₹${fare}`,
-      description: `Lowest fixed fare from ${route.origin} to ${route.destination} with no hidden charges.`,
+      title: `Tempo Traveller Fare Estimate: ${route.origin} to ${route.destination} | ₹${fare}`,
+      description: `Compare the estimated fare for ${route.origin} to ${route.destination}. Confirm the final price and inclusions before booking.`,
       url: `/cheapest/${route.slug}`,
       type: "website",
     },

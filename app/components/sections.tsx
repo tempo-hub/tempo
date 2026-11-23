@@ -220,21 +220,25 @@ export const OfficeLocation = ({
 export const FareInclusions = () => (
   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
     {[
-      { icon: Fuel, title: "Fuel Charges", detail: "Included in base price" },
+      {
+        icon: Fuel,
+        title: "Fuel & Distance",
+        detail: "Confirm the distance basis and fuel inclusion in your quote.",
+      },
       {
         icon: Award,
         title: "Driver Allowance",
-        detail: "Day/Night allowance included",
+        detail: "May vary by trip duration; confirm whether it is included.",
       },
       {
         icon: ShieldCheck,
-        title: "GST (5%)",
-        detail: "No extra tax on portal",
+        title: "Taxes & Permits",
+        detail: "Ask which applicable taxes or permits are included.",
       },
       {
         icon: ThumbsUp,
-        title: "Clean Vehicle",
-        detail: "Sanitized before pickup",
+        title: "Tolls & Parking",
+        detail: "May be charged separately; check the route-specific quote.",
       },
     ].map((item, i) => (
       <div
@@ -271,13 +275,14 @@ export const ExclusionsNotice = ({
         What is NOT included in this fare?
       </h4>
       <p className="text-sm text-amber-800 leading-relaxed">
-        To keep our fares the lowest in {origin}, we don&apos;t include variable
-        costs like{" "}
+        For a {origin} trip, the displayed amount is an estimate. Variable
+        costs such as{" "}
         <span className="font-bold">
           Toll Taxes, State Entry Taxes, and Parking Fees
         </span>
-        . These must be paid by the customer directly at the toll plazas or
-        added to the final bill at actuals.
+        , along with any applicable driver allowance or night charges, may be
+        billed separately. Confirm the total and inclusions for your itinerary
+        before booking.
       </p>
       <div className="flex flex-wrap gap-4 pt-2">
         <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-700">
@@ -336,11 +341,11 @@ export const TrustSection = ({ origin = "Varanasi" }: { origin?: string }) => (
             </div>
             <div>
               <h4 className="font-bold text-secondary">
-                100% Fixed Price Guarantee
+                Clear Fare Breakdown
               </h4>
               <p className="text-sm text-muted-foreground">
-                The price you see is what your group pays. No hidden service
-                taxes or &quot;advance booking&quot; confusion.
+                Confirm the full itinerary, inclusions and any additional
+                charges in your written quote before booking.
               </p>
             </div>
           </div>
@@ -497,8 +502,16 @@ export const TrustBadges = ({ origin = "Varanasi" }: { origin?: string }) => (
     <div className="max-w-7xl mx-auto px-4">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
         {[
-          { icon: Shield, title: "Fixed Price", desc: "No surge pricing ever" },
-          { icon: Zap, title: "Fast Booking", desc: "WhatsApp in 60s" },
+          {
+            icon: Shield,
+            title: "Fare estimate",
+            desc: "Confirm the total and inclusions before booking",
+          },
+          {
+            icon: Zap,
+            title: "Booking enquiry",
+            desc: "Share trip details to check vehicle availability",
+          },
           { icon: Users, title: "9–26 Seater", desc: "All group sizes" },
           {
             icon: MapPin,
@@ -557,7 +570,7 @@ export const ExperienceSection = ({
           <div className="space-y-4">
             {[
               "Verified Professional Drivers with Local Knowledge",
-              "Fixed & Transparent Pricing - No Hidden Charges",
+              "Itemized fare quote with inclusions confirmed before booking",
               "9 to 26 Seater Tempo Travellers Available",
               "Modern, Clean & Sanitized Fleet",
             ].map((item, i) => (

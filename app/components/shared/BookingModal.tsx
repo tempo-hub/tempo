@@ -274,9 +274,11 @@ _Sent via YatraTempoTraveller.com booking form_
             </div>
             <div className="text-right">
               <p className="text-xs text-[#FE6A01]">
-                Fixed price • No hidden charges
+                Indicative rate • confirm final fare
               </p>
-              <p className="text-xs text-[#FE6A01]">Driver charges included</p>
+              <p className="text-xs text-[#FE6A01]">
+                Driver allowance may vary by trip
+              </p>
             </div>
           </div>
 

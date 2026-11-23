@@ -48,12 +48,12 @@ export function FAQPage(faqs: { question: string; answer: string }[]) {
   };
 }
 
-export const Offer = (price: number, route: string, slug: string) => ({
+export const RouteServiceSchema = (route: string, slug: string) => ({
   "@context": "https://schema.org",
   "@type": "Service",
 
   name: `Tempo Traveller Booking ${route}`,
-  description: `Book luxury tempo traveller for ${route} at affordable fare with AC seating and professional driver.`,
+  description: `View an indicative Tempo Traveller fare estimate for ${route}. Request a final quote based on your itinerary and confirm all inclusions before booking.`,
 
   provider: {
     "@type": ["LocalBusiness", "TaxiService"],
@@ -79,15 +79,6 @@ export const Offer = (price: number, route: string, slug: string) => ({
   },
 
   areaServed: "Uttar Pradesh",
-
-  offers: {
-    "@type": "Offer",
-    price: price,
-    priceCurrency: "INR",
-    availability: "https://schema.org/InStock",
-    url: `https://yatratempotraveller.com/${slug}`,
-    itemCondition: "https://schema.org/NewCondition"
-  },
 
   image: "https://yatratempotraveller.com/vehicles/12-seater-chiku.jpg",
   url: `https://yatratempotraveller.com/${slug}`

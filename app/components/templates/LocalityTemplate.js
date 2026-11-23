@@ -295,6 +295,15 @@ export default function LocalityTemplate({
                 </Link>{" "}
                 for comfortable family trips, group travel, weddings, corporate
                 outings and outstation journeys.
+                {locality.popularFor?.length > 0 &&
+                  ` Enquiries from ${placeLabel} may be suited to ${locality.popularFor
+                    .slice(0, 3)
+                    .join(", ")
+                    .toLowerCase()}.`}
+                {locality.nearbyAreas?.length > 0 &&
+                  ` You can also ask about pickup from nearby areas such as ${locality.nearbyAreas
+                    .slice(0, 3)
+                    .join(", ")}; pickup availability should be confirmed for your dates.`}
               </p>
 
               {/* Trust Indicators */}
@@ -1183,8 +1192,9 @@ export default function LocalityTemplate({
                 margin: "0 0 1.2rem",
               }}
             >
-              We also provide Tempo Traveller pickup services in nearby areas
-              around {locality.locality}.
+              Ask about pickup arrangements in nearby areas around{" "}
+              {locality.locality}. Share the exact address and travel date to
+              confirm availability.
             </p>
 
             <div
