@@ -21,7 +21,7 @@ export default function VehicleTemplate({ vehicle }: VehicleTemplateProps) {
   const bookingMessage = encodeURIComponent(
     `Hi, I would like to book a ${vehicle.name}. Please share availability and fare details.`,
   );
-  const whatsappUrl = `https://wa.me/919417184683?text=${bookingMessage}`;
+  const whatsappUrl = `https://wa.me/919151827941?text=${bookingMessage}`;
   const faqs = [
     {
       question: `How many people can travel in a ${vehicle.name}?`,
@@ -73,7 +73,7 @@ export default function VehicleTemplate({ vehicle }: VehicleTemplateProps) {
     },
     {
       question: `How can I check ${vehicle.name} availability?`,
-      answer: `Contact our booking team through WhatsApp or call 9417184683. Share your travel date, pickup point, destination, and passenger count to check availability.`,
+      answer: `Contact our booking team through WhatsApp or call 9151827941. Share your travel date, pickup point, destination, and passenger count to check availability.`,
     },
     {
       question: `Can I hire ${vehicle.name} for local sightseeing?`,
@@ -200,7 +200,7 @@ export default function VehicleTemplate({ vehicle }: VehicleTemplateProps) {
 
                   {/* Call Us */}
                   <a
-                    href="tel:+919417184683"
+                    href="tel:+919151827941"
                     className="inline-flex items-center justify-center gap-2 rounded-xl border border-primary bg-white px-5 py-3 text-sm font-bold text-primary transition hover:bg-primary hover:text-white"
                   >
                     <Phone className="h-4 w-4" />

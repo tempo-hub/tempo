@@ -13,7 +13,7 @@ interface TempoTravellerServicesProps {
   currentVehicle: VehicleFare;
 }
 
-const WHATSAPP_NUMBER = "919417184683";
+const WHATSAPP_NUMBER = "919151827941";
 
 export default function TempoTravellerServices({
   currentVehicle,

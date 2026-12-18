@@ -1,6 +1,6 @@
 export const BUSINESS_INFO = {
   name: "Yatra Tempo Traveller",
-  telephone: "+919417184683",
+  telephone: "+919151827941",
 
   address: {
     streetAddress: "D 63/59 Shivpurwa, Mahmoorganj",

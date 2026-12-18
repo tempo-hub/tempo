@@ -128,7 +128,7 @@ export default function FarePageClient({
   selectedVehicle,
 }: FarePageClientProps) {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
-  const whatsappUrl = `https://wa.me/919417184683?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/919151827941?text=${encodeURIComponent(
     `Hi, I want to book a Tempo Traveller through Yatra Tempo Traveller powered by Chikucab. ${route.origin} to ${route.destination} at ₹${fare}`,
   )}`;
 

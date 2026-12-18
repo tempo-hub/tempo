@@ -26,7 +26,7 @@ export default function VehicleAdditionalSections({
   const totalDistance = Number(distance) || 0;
   const estimatedFare = totalDistance * vehicle.perKmRate;
 
-  const phoneNumber = "919417184683";
+  const phoneNumber = "919151827941";
 
   const whatsappMessage = encodeURIComponent(
     `Hello, I want to enquire about ${vehicle.name}. Please share the details and final fare.`,
@@ -422,7 +422,7 @@ export default function VehicleAdditionalSections({
 
               <div className="flex flex-col gap-3 sm:flex-row">
                 <a
-                  href="tel:+919417184683"
+                  href="tel:+919151827941"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-secondary transition hover:bg-slate-100"
                 >
                   <Phone className="h-4 w-4" />

@@ -23,7 +23,7 @@ interface VehicleExtraSectionsProps {
 export default function VehicleExtraSections({
   vehicle,
 }: VehicleExtraSectionsProps) {
-  const phoneNumber = "919417184683";
+  const phoneNumber = "919151827941";
 
   const message = encodeURIComponent(
     `Hi, I want to enquire about ${vehicle.name}. Please share route availability and rental details.`,
